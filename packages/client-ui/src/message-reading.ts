@@ -92,6 +92,13 @@ export function setPreferredTranslationLanguage(code: string): TranslationLangua
   return normalized;
 }
 
+/** Use this language until the person picks one. */
+export function suggestTranslationLanguage(code: TranslationLanguageCode): void {
+  if (savedTarget) return;
+  savedTarget = code;
+  notifyPrefListeners();
+}
+
 /** Reset in-memory preference cache (used by tests). */
 export function resetPreferredTranslationLanguageForTest(): void {
   savedTarget = readStoredTranslationLanguage();

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { createInterface } from "node:readline";
 import { createServer } from "vite";
+import { createAssistHandler } from "./ayami-assist.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repository = resolve(root, "../..");
@@ -28,6 +29,7 @@ const seed = process.argv.includes("--seed");
 const data = dataArg >= 0 ? resolve(process.argv[dataArg + 1]) : await mkdtemp(join(tmpdir(), "agentwechat-ui-"));
 const temporary = dataArg < 0;
 const children = [];
+const assist = createAssistHandler();
 let vite, hub, upstream, hubToken, controlToken, stopping, clockTimer;
 let clockWork = Promise.resolve(),
   advancing = false;
@@ -259,6 +261,7 @@ try {
                 return res.end("{}");
               }
             }
+            if (path === "/__dev/ayami" && req.method === "POST") return assist(req, res);
             if (path === "/__dev/control" && req.method === "POST") {
               try {
                 let body = "";

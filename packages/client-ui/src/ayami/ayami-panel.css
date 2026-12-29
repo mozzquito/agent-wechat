@@ -1,0 +1,105 @@
+.ayami-panel {
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ayami-panel .ayami-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.ayami-toggle span {
+  flex: 1;
+  color: var(--muted);
+}
+.ayami-body {
+  max-height: min(44vh, 420px);
+  padding: 4px 12px 12px;
+  overflow-y: auto;
+}
+.ayami-body[hidden] {
+  display: none;
+}
+.ayami-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+.ayami-ask label {
+  flex: 1 1 240px;
+  color: var(--muted);
+}
+.ayami-ask input {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.ayami-panel .ayami-ask button,
+.ayami-panel .ayami-insert,
+.ayami-panel .ayami-working button {
+  width: auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 6px 12px;
+}
+.ayami-working {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.ayami-answer {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ayami-answer dt {
+  color: var(--muted);
+}
+.ayami-answer dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ayami-warning {
+  margin: 12px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+}
+.ayami-answer .ayami-warning {
+  margin: 0;
+}
+.ayami-chinese {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+.ayami-chinese dd {
+  font-size: 16px;
+}
+@media (pointer: coarse) {
+  .ayami-panel button,
+  .ayami-ask input {
+    min-height: 44px;
+  }
+}
+.ayami-panel .ayami-insert {
+  position: sticky;
+  bottom: 0;
+}

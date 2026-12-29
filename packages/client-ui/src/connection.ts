@@ -21,7 +21,8 @@ import { OwnCoverCache } from "./me/own-cover-cache.ts";
 import { MomentMediaCache } from "./moments/moment-media-cache.ts";
 import { MessageRecall } from "./message-recall.ts";
 import { applyTranscriptPatch, applyTranslationPatch } from "./message-patch.ts";
-import { MessageReadingStore } from "./message-reading.ts";
+import { MessageReadingStore, suggestTranslationLanguage } from "./message-reading.ts";
+import { ayamiReadingClient } from "./ayami/ayami-state.ts";
 import { MessageRemindersStore, REMINDER_NOTIFICATION_THREADS } from "./message-reminders-helpers.ts";
 import { GroupMutations, validGroupReceipt } from "./group-creation.ts";
 import { ThreadFolding } from "./thread-folding.ts";
@@ -207,7 +208,8 @@ export async function connect(
   const favoriteMedia = new FavoriteMediaStore(client);
   const momentMedia = new MomentMediaCache(client);
   const ownCover = new OwnCoverCache(client, { persistent });
-  const messageReading = new MessageReadingStore(client, {
+  if (simulator) suggestTranslationLanguage("th");
+  const messageReading = new MessageReadingStore(simulator ? ayamiReadingClient(client, () => session.snapshot().messages) : client, {
     onTranscript(account, messageId, transcript) {
       session.patchMessage(account, messageId, (message) => applyTranscriptPatch(message, transcript));
     },

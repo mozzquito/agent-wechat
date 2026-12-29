@@ -20,6 +20,7 @@ import { MentionEditor } from "./mention-editor.tsx";
 import { allMentionProblem, removeAllMentions, type MentionToken } from "./mentions.ts";
 import { ReplyPreview } from "./chat-message.tsx";
 import { buildQuoteSendReference, type ReplyDraft } from "./selection-quote.ts";
+import { AyamiPanel } from "./ayami/ayami-panel.tsx";
 import "./chat-composer.css";
 
 /** The bottom of a conversation: the message composer, or the bar for the selected messages while selecting. */
@@ -139,6 +140,21 @@ export function ChatComposer({
         />
       ) : (
         <div className="composer" ref={composerInput}>
+          {simulator && state.account && state.selected && (
+            <AyamiPanel
+              key={draftKey}
+              account={state.account}
+              threadId={state.selected}
+              name={selectedName}
+              messages={state.messages}
+              hasDraft={!!draft.trim()}
+              enabled={active}
+              insert={(text) => {
+                changeDraft(text);
+                focusMessage();
+              }}
+            />
+          )}
           {state.account && stickerDraft && (
             <StickerDraftPreview
               connection={connection}

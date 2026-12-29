@@ -30,6 +30,8 @@ import { Dialog } from "./primitives/dialog.tsx";
 import { ModalHeader } from "./primitives/modal-header.tsx";
 import { MessageMenu } from "./message-menu.tsx";
 import { waitStickerJob } from "./stickers.tsx";
+import { canAskAyami, requestAyami } from "./ayami/ayami-state.ts";
+import { ayamiText } from "./ayami/ayami-text.ts";
 
 const NOOP_SUBSCRIBE = () => () => {};
 const EMPTY_READING_SNAPSHOT = () => EMPTY_READING_ENTRY;
@@ -64,6 +66,7 @@ export function MessageActions({ message, connection }: { message: NativeMessage
   const existingPin = groupPins?.canManage && groupPins.groupId === message.threadId ? groupPins.findPin(message) : undefined;
   const groupPinAction =
     groupPins?.canManage && groupPins.groupId === message.threadId ? (existingPin ? "unpin" : isPinnableGroupMessage(message) ? "pin" : null) : null;
+  const askable = connection.simulator && canAskAyami(message);
   const saveKey = useRef(crypto.randomUUID()),
     saveBusy = useRef(false),
     favoriteBusy = useRef(false);
@@ -74,7 +77,8 @@ export function MessageActions({ message, connection }: { message: NativeMessage
     return () => clearTimeout(timer);
   }, [status]);
   if (forward?.selecting) return null;
-  const hasMenu = copyable || photo || sticker || selectable || favoritable || remindable || translatable || Boolean(momentShare) || Boolean(groupPinAction);
+  const hasMenu =
+    askable || copyable || photo || sticker || selectable || favoritable || remindable || translatable || Boolean(momentShare) || Boolean(groupPinAction);
   return (
     <>
       <div className="message-actions" role="toolbar" aria-label={t("messageActions.messageActions")}>
@@ -96,6 +100,19 @@ export function MessageActions({ message, connection }: { message: NativeMessage
           <MessageMenu key="more">
             {(close) => (
               <>
+                {askable && (
+                  <button
+                    key="ask-ayami"
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      close();
+                      requestAyami(message);
+                    }}
+                  >
+                    {ayamiText.askAboutMessage}
+                  </button>
+                )}
                 {translatable && reading && (
                   <button
                     key="translate-message"

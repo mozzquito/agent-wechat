@@ -1,0 +1,21 @@
+/** Thai wording for the Ayami panel. Its only reader is Thai, so it stays out of the upstream locale files. */
+export const ayamiText = {
+  title: "Ayami ช่วยคุย",
+  hint: "Ayami ร่างให้ คุณกดส่งเอง",
+  askAboutMessage: "ให้ Ayami อ่านและร่างคำตอบ",
+  readLatest: "อ่านข้อความล่าสุด",
+  wantLabel: "อยากบอกหรือถามอะไร (พิมพ์ไทย)",
+  wantPlaceholder: "เช่น ขอสเปกกับระยะเวลาผลิต",
+  draft: "ร่างภาษาจีน",
+  working: "Ayami กำลังคิด อาจใช้เวลาสักครู่",
+  cancel: "ยกเลิก",
+  selected: "ข้อความที่อ่าน",
+  translation: "คำแปล",
+  summary: "สรุป",
+  warning: "ระวัง",
+  suggestion: "ร่างข้อความจีน",
+  meaning: "ความหมาย",
+  insert: "ใส่ในช่องพิมพ์",
+  replace: "แทนที่ข้อความในช่องพิมพ์",
+  failed: "Ayami ตอบไม่สำเร็จ ลองใหม่อีกครั้ง",
+} as const;
